@@ -13,6 +13,11 @@ increases, which happens as a deliberate release (see
 
 ## [Unreleased]
 
+### Changed
+
+- The donate band now says we are also funded by organisations that pay to use
+  some of our services, not only by donations.
+
 ## [1.7.3] - 2026-11-05
 
 ### Changed
