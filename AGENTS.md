@@ -34,9 +34,9 @@ Connected sites self-update via the Git Updater plugin tracking `main`, which of
 
 **Header and footer are patterns, not template parts.** `patterns/header.php` and `patterns/footer.php` are PHP so they can resolve bundled theme image URLs (`get_template_directory_uri()`) and read theme settings. The `parts/*.html` files are thin wrappers that just `<!-- wp:pattern -->` those patterns. Editing the header/footer means editing the pattern PHP.
 
-**Marketing pages ship as patterns; everything else is templates.** The five pages (about, collection, people, contact, donate) exist as `patterns/page-*.php`. Once created they are normal editable pages whose content is a single `wp:pattern` reference — so their real markup is in the pattern file, not the page. Home, blog, single, archive, search and 404 are driven by `templates/*.html`.
+**Pattern pages ship as patterns; everything else is templates.** The seven pattern pages (about, collection, people, contact, donate, other ways to give, licence) exist as `patterns/page-*.php`. Once created they are normal editable pages whose content is a single `wp:pattern` reference — so their real markup is in the pattern file, not the page. Home, blog, single, archive, search and 404 are driven by `templates/*.html`.
 
-**`functions.php` wires up `inc/` modules.** Loaded on the front end: `options.php`, `people.php`, `avatars.php`, `stats.php`, `required-pages.php`, `contact-form.php`, `templates.php`. Loaded in admin and under WP-CLI only: `reconcile-pages.php`. Loaded only in admin: `pages.php`, `admin.php`.
+**`functions.php` wires up `inc/` modules.** Loaded on the front end: `options.php`, `people.php`, `contributors.php`, `avatars.php`, `stats.php`, `required-pages.php`, `contact-form.php`, `templates.php`. Loaded in admin and under WP-CLI only: `reconcile-pages.php`. Loaded only in admin: `pages.php`, `admin.php`, `contributors-admin.php`.
 
 - **Settings** (`inc/options.php` + `inc/admin.php`): one option `oaf_theme_options`, read everywhere via `oaf_option()`, each field falling back to a design default. Drives the footer's editable values (name/ABN, socials, sister-service links, Acknowledgement of Country) and the Raisely embed. Admin screen: **Appearance → OAF Theme**.
 - **Required pages** (`inc/required-pages.php`): the one definition of the pages the theme expects (slug, pattern, template, parent), loaded everywhere. Add a page there, not in the seed script or a regex; `RequiredPagesTest` checks it against `patterns/`, `theme.json` and `.wp-setup.sh`. Terms are in `CONTEXT.md`.
@@ -46,7 +46,7 @@ Connected sites self-update via the Git Updater plugin tracking `main`, which of
 - **Stats** (`inc/stats.php`): pulls live numbers from the `wp-alaveteli-stats` plugin when present. `oaf_stat()` returns already-escaped markup — it is whitelisted as a custom escaping function in `phpcs.xml.dist`, so do not re-escape at call sites.
 - **Contact form** (`inc/contact-form.php`): the contact page pattern is a single Jetpack multi-step form; this module routes each submission to the right inbox by enquiry type via `contact_form_to` / `contact_form_subject`. Keep the field-select options in `patterns/page-contact.php` in sync with `oaf_contact_routes()`.
 
-**Two dynamic blocks** (`blocks/*/render.php`, registered from `block.json` in `functions.php`): `raisely-donation-form` renders the embed snippet stored in settings; `people-grid` lists People by group. Their `editor.js` + `editor.asset.php` are plain (no JS build).
+**Three dynamic blocks** (`blocks/*/render.php`, registered from `block.json` in `functions.php`): `raisely-donation-form` renders the embed snippet stored in settings; `people-grid` lists People by group; `contributors` shows cached GitHub contributors (`inc/contributors.php`) with self-hosted avatars. Their `editor.js` + `editor.asset.php` are plain (no JS build).
 
 ## PHPCS conventions
 
