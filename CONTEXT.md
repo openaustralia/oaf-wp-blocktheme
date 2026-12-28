@@ -1,6 +1,6 @@
 # OAF block theme
 
-The WordPress block theme for oaf.org.au. These are the terms the theme uses for the pages it expects a site to have.
+The WordPress block theme for oaf.org.au. These are the terms the theme uses for the pages it expects a site to have and the people it shows.
 
 ## Language
 
@@ -19,3 +19,7 @@ _Avoid_: Sync, seed, repair (as the name for the whole action)
 **Stale template**:
 A page template recorded on a page that the theme no longer provides, left over from the old classic theme.
 _Avoid_: Legacy template, broken template
+
+**Job title**:
+What a person does at the foundation, shown on the People page and under their name on their blog posts. It is always their current one, including on older posts.
+_Avoid_: Role (means a WordPress permission level), position

@@ -21,6 +21,9 @@ require_once get_template_directory() . '/inc/contributors.php';
 // Local avatars (People images instead of Gravatar) for bylines and comments.
 require_once get_template_directory() . '/inc/avatars.php';
 
+// Job title under the author's name on a single post.
+require_once get_template_directory() . '/inc/byline.php';
+
 // Live statistics (wp-alaveteli-stats plugin when present), used by patterns.
 require_once get_template_directory() . '/inc/stats.php';
 
