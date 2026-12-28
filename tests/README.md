@@ -47,6 +47,7 @@ set `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=5000`.
 
 | File | Covers |
 | --- | --- |
+| `BylineJobTitleTest` | The author's job title under their name on a post, and leaving it off when there is none |
 | `ReconcileRequiredPagesTest` | Creating, repairing and re-creating the required pages on real WordPress, including the stale-template save that failed in production and the reason a failed save reports |
 | `StalePageTemplateTest` | Deciding that a page's stored template is stale (one the active theme does not provide) |
 | `TemplateHierarchyTest` | Which template WordPress resolves for a page with a stale template (the fallback through the real `page_template_hierarchy` filter) |

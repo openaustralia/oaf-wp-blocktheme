@@ -13,6 +13,11 @@ increases, which happens as a deliberate release (see
 
 ## [Unreleased]
 
+### Added
+
+- Blog posts now show the author's job title under their name. It comes from the
+  Role on their entry under People, and is left off if they have none.
+
 ### Changed
 
 - The donate band now says we are also funded by organisations that pay to use

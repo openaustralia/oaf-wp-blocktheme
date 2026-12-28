@@ -620,7 +620,7 @@ a:hover { color: var(--oaf-link-hover); }
 }
 .oaf-byline .oaf-avatar { width: 44px; height: 44px; font-size: 15px; }
 .oaf-byline__name { font-size: 14.5px; font-weight: 700; color: var(--oaf-ink); }
-.oaf-byline__role { font-size: 13px; color: var(--oaf-muted); }
+.oaf-byline__role { margin: 0; font-size: 13px; color: var(--oaf-muted); }
 
 /* Core post-author block styled as the byline. */
 .wp-block-post-author.oaf-byline {
